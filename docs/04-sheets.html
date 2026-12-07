@@ -371,20 +371,50 @@
 <button type="button" data-k="d">ตารางเฉย ๆ</button></div>
 <div class="mcq-why">ข้อมูลเรียงตามเวลา อยากเห็นแนวโน้มขึ้น–ลง กราฟเส้นเหมาะที่สุด</div></div>
 
-<section class="assign" id="assign"><div class="assign-head"><span class="assign-no">📌 Assignment 3</span><span class="assign-pts">15 คะแนน</span><span class="assign-kind">งานเดี่ยว</span></div><h3>วิเคราะห์ข้อมูลด้วย Google Sheets</h3>
-<p>นำข้อมูลจริงอย่างน้อย 20 แถว (แนะนำ: ผลแบบสำรวจจาก <b>Assignment 2</b> ของเราเอง หรือข้อมูลเปิดจาก <a href="https://data.go.th" target="_blank" rel="noopener">data.go.th</a>) มาวิเคราะห์ใน Google Sheets</p>
-<div class="kv">
-<span>ชีต 1 · ข้อมูล</span><span>ข้อมูลดิบ ตรึงหัวตาราง มีตัวกรอง และตรวจสอบข้อมูลอย่างน้อย 1 คอลัมน์</span>
-<span>ชีต 2 · สรุป</span><span>ใช้ฟังก์ชันอย่างน้อย 6 ชนิด (ต้องมี COUNTIF/SUMIF/AVERAGEIF 1 ชนิด และ IF หรือ VLOOKUP 1 ชนิด) · จัดรูปแบบตามเงื่อนไขอย่างน้อย 1 กฎ</span>
-<span>กราฟ</span><span>อย่างน้อย 2 กราฟ ต่างชนิดกัน ชื่อกราฟบอกข้อสรุป</span>
-<span>ข้อสรุป</span><span>เขียน 3–5 บรรทัดในชีต: ข้อมูลบอกอะไร และน่าจะนำไปใช้ทำอะไรต่อ</span>
-</div>
+<section class="assign" id="assign"><div class="assign-head"><span class="assign-no">📌 Assignment 3</span><span class="assign-pts">15 คะแนน</span><span class="assign-kind">งานเดี่ยว</span></div><h3>Dashboard สรุปแบบสำรวจด้วย Google Sheets</h3>
+<p>ทำ dashboard สรุปผลแบบสำรวจนิสิต 102 คน จากไฟล์ <a href="files/a3-student_data.xlsx" download><b>student_data.xlsx</b></a> ให้อ่านเข้าใจได้ในหน้าเดียว</p>
+
+<h4>ขั้นที่ 1 · เตรียมไฟล์</h4>
+<ol class="steps">
+<li>สร้าง Google Sheets ด้วยบัญชี <b>@msu.ac.th</b> ตั้งชื่อไฟล์ <code>รหัสนิสิต_ชื่อ</code> เช่น <code>6512345678_สมชาย</code></li>
+<li>ให้มี 3 แท็บ ชื่อต้องตรงทุกตัวอักษร: <code>rawData</code> (คัดลอกข้อมูลจากแท็บ rawData) · <code>references</code> (คัดลอกจากแท็บ references) · <code>dashboard</code> (แท็บสำหรับสรุป)</li>
+</ol>
+<p class="review-note">ทางลัด: อัปโหลดไฟล์เข้า Drive → เปิดด้วย Google ชีต → <b>ไฟล์ → บันทึกเป็น Google ชีต</b> แล้วเปลี่ยนชื่อไฟล์ (ไฟล์มี 3 แท็บนี้อยู่แล้ว)</p>
+
+<h4>ขั้นที่ 2 · rawData: เพิ่ม 3 คอลัมน์ด้วย VLOOKUP</h4>
 <div class="tbl-wrap"><table class="tbl mini">
-<tr><th>เกณฑ์</th><th>คะแนน</th></tr>
-<tr><td>ข้อมูลเป็นระเบียบ และใช้เครื่องมือจัดการข้อมูล</td><td>3</td></tr>
-<tr><td>สูตรและฟังก์ชันถูกต้อง หลากหลาย</td><td>5</td></tr>
-<tr><td>กราฟเหมาะสม อ่านง่าย</td><td>4</td></tr>
-<tr><td>ข้อสรุปมีเหตุผล อ้างอิงที่มาของข้อมูล</td><td>3</td></tr>
+<tr><th>คอลัมน์ใหม่</th><th>ดึงจาก</th><th>ตารางใน references</th></tr>
+<tr><td>K ระดับการใช้มือถือ</td><td>G ชั่วโมงใช้มือถือ/วัน</td><td><code>$A$12:$B$15</code> (หาแบบช่วง TRUE)</td></tr>
+<tr><td>L ค่าใช้จ่าย</td><td>I ค่าอินเทอร์เน็ต/เดือน</td><td><code>$A$20:$B$22</code> (หาแบบช่วง TRUE)</td></tr>
+<tr><td>M คำอธิบายความมั่นใจ</td><td>J ระดับความมั่นใจ 1–5</td><td><code>$A$3:$B$7</code> (หาตรงตัว FALSE)</td></tr>
+</table></div>
+<p>ตัวอย่าง K2: <code>=VLOOKUP(G2, references!$A$12:$B$15, 2, TRUE)</code> → ใช้มือถือ 4 ชม. ได้ “ปานกลาง” · เขียนแถว 2 แล้วดับเบิลคลิกที่จับเติมให้ลงครบทุกแถว</p>
+
+<h4>ขั้นที่ 3 · dashboard: สรุป 4 ส่วน</h4>
+<div class="kv">
+<span>① ภาพรวม (แถว 2–3)</span><span>จำนวนผู้ตอบ <code>COUNTA</code> · ใช้มือถือเฉลี่ย/วัน <code>ROUND(AVERAGE(…),2)</code> · เวลานอนเฉลี่ย · ค่าอินเทอร์เน็ตเฉลี่ย · ความมั่นใจเฉลี่ย <code>AVERAGE</code></span>
+<span>② ตามสาขา (แถว 8)</span><span>รายชื่อสาขา <code>=UNIQUE(rawData!C2:C999)</code> แล้วหา จำนวนคน <code>COUNTIF</code> · ยอดรวมค่าอินเทอร์เน็ต <code>SUMIF</code> · ค่าเฉลี่ยค่าอินเทอร์เน็ต เวลาใช้มือถือ เวลานอน ความมั่นใจ <code>AVERAGEIF</code> — ล็อกคอลัมน์ด้วย <code>$B9</code> จะลากสูตรไปทางขวาและลงล่างได้ในครั้งเดียว</span>
+<span>③ ข้อมูลอื่น ๆ (แถว 19)</span><span>2 ตารางคู่กัน: อุปกรณ์หลัก <code>=UNIQUE(rawData!E2:E999)</code> · แอปที่เล่นบ่อย <code>=UNIQUE(rawData!H2:H999)</code> แล้วนับด้วย <code>COUNTIF</code></span>
+<span>④ กราฟ 2 กราฟ</span><span>อุปกรณ์ที่ใช้เรียน (วงกลม/โดนัท) · แอปยอดนิยม (แท่ง)</span>
+</div>
+<p>จัดรูปแบบให้อ่านง่าย: สีพื้นหัวตาราง เส้นขอบ จัดตัวเลขชิดขวา</p>
+
+<h4>ส่งงาน</h4>
+<ol class="steps">
+<li>ตรวจว่ามีครบ 3 แท็บ และไม่มี <code>#N/A</code> <code>#DIV/0!</code> <code>#REF!</code></li>
+<li>กด <b>แชร์</b> → ทุกคนที่มีลิงก์ → <b>ผู้แก้ไข</b></li>
+<li>ส่งลิงก์ใน Google Classroom ภายในเวลาที่กำหนด</li>
+</ol>
+
+<div class="tbl-wrap"><table class="tbl mini">
+<tr><th>เกณฑ์ (คะแนนเต็มปรับเป็น 15)</th><th>คะแนน</th></tr>
+<tr><td>ตั้งชื่อไฟล์ และ 3 แท็บถูกต้อง</td><td>3</td></tr>
+<tr><td>rawData: VLOOKUP 3 คอลัมน์ ถูกครบทุกแถว</td><td>3</td></tr>
+<tr><td>dashboard ① ภาพรวม</td><td>5</td></tr>
+<tr><td>dashboard ② ตามสาขา (ต้องใช้ UNIQUE)</td><td>7</td></tr>
+<tr><td>dashboard ③ อุปกรณ์ + แอป (ต้องใช้ UNIQUE)</td><td>4</td></tr>
+<tr><td>dashboard ④ กราฟ 2 กราฟ</td><td>4</td></tr>
+<tr><td>ความสวยงาม</td><td>4</td></tr>
 </table></div>
 </section>
 
