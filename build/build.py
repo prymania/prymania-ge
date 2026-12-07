@@ -59,6 +59,8 @@ PAGES = [
          kicker="APPENDIX C · HOW TO", sub="เขียน ไฮไลต์ และจดโน้ตทับบทเรียนด้วย Apple Pencil หรือเมาส์ พร้อมวิธีบันทึกและสำรองหมึก"),
     dict(file="appendix-d-stats.html", group=3, letter="D", sym="📊", title="สถิติผู้เข้าชม",
          kicker="APPENDIX D · VISITORS", sub="จำนวนคนเปิดเว็บรายวันและแยกรายบท นับแบบไม่ใช้คุกกี้และไม่ระบุตัวตน (GoatCounter)"),
+    dict(file="appendix-e-feedback.html", group=3, letter="E", sym="💬", title="ส่งข้อความถึงอาจารย์",
+         kicker="APPENDIX E · ASK & FEEDBACK", sub="ถามเนื้อหา แจ้งจุดผิด หรือเสนอแนะได้แบบไม่ระบุชื่อ พร้อมคำถามที่พบบ่อยที่อาจารย์ตอบไว้ให้ทุกคน"),
 ]
 GROUPS = {1: "ครึ่งแรก · เครื่องมือดิจิทัล", 2: "ครึ่งหลัง · ฉลาดรู้ดิจิทัล", 3: "ภาคผนวก"}
 
@@ -78,6 +80,20 @@ GC_URL = "https://%s.goatcounter.com" % GOATCOUNTER if GOATCOUNTER else ""
 # นับ /index.html กับ / เป็นหน้าเดียวกัน
 ANALYTICS = (r'<script>window.goatcounter={path:function(p){return p.replace(/\/index\.html$/,"/")}}</script>' "\n"
              '<script data-goatcounter="%s/count" async src="//gc.zgo.at/count.js"></script>\n' % GC_URL) if GC_URL else ""
+
+# ส่งข้อความถึงอาจารย์แบบไม่ระบุชื่อ + FAQ (ภาคผนวก E) — Web App URL (/exec) จาก build/feedback/feedback.gs
+# "" = ยังไม่เปิดระบบ (หน้า E แสดงข้อความแจ้ง) · วิธี deploy อยู่ใน build/feedback/README.md (ยกมาจาก Calculus PORTING-GUIDE ข้อ 13)
+FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbzhzr1mqaOtDRrhjx4GgoHawA61WOSQTZffbiUGESoqJjxQisCc0lBDf02_58zMIQoc/exec"
+FEEDBACK_PAGE = "appendix-e-feedback.html"
+
+
+def ask_block(no):
+    """ปุ่มท้ายทุกบท → หน้า E โดยเลือกบทนี้ไว้ให้ (#ask-N · ใช้ hash ไม่ใช้ ?query เพื่อไม่ให้สถิติ GoatCounter แตกเป็นหลายหน้า)"""
+    return ('<aside class="ask-card"><div class="quiz-ico" aria-hidden="true">💬</div><div>'
+            '<h4>มีคำถาม หรือเจอจุดผิดในบทนี้?</h4>'
+            '<p>ส่งข้อความถึงอาจารย์ได้แบบ<b>ไม่ระบุชื่อ</b> ไม่ต้องล็อกอิน · ดูคำถามที่เพื่อน ๆ เคยถามได้ในหน้าเดียวกัน</p>'
+            '<a class="quiz-btn ask" href="%s#ask-%d">ส่งข้อความ / ดูคำถามที่พบบ่อย →</a>'
+            '</div></aside>') % (FEEDBACK_PAGE, no)
 
 
 def esc(s):
@@ -258,7 +274,7 @@ self.addEventListener("activate", function (e) {{
 }});
 self.addEventListener("fetch", function (e) {{
   if (e.request.method !== "GET") return;
-  if (/goatcounter\.com|gc\.zgo\.at/.test(e.request.url)) return;   // สถิติผู้เข้าชม: ไม่เก็บลง cache
+  if (/goatcounter\.com|gc\.zgo\.at|script\.google(usercontent)?\.com/.test(e.request.url)) return;   // สถิติผู้เข้าชม / FAQ (Apps Script): ไม่เก็บลง cache
   e.respondWith(fetch(e.request).then(function (res) {{
     if (res && (res.ok || res.type === "opaque")) {{
       var copy = res.clone();
@@ -298,6 +314,7 @@ def build():
         with open(path, encoding="utf-8") as fh:
             raw = fh.read()
         raw = raw.replace("GOATCOUNTER_URL", GC_URL)   # ลิงก์/ตัวดึงสถิติในภาคผนวก D
+        raw = raw.replace("FEEDBACK_URL", FEEDBACK_URL)   # ฟอร์มส่งข้อความ/FAQ ในภาคผนวก E
         body, heads = transform(raw, p.get("no"))
         body = body.replace("<!--TOC-->", "")
         if 'id="review"' in body:
@@ -306,6 +323,8 @@ def build():
         if q:
             body += q
             heads.append(("quiz", "📝", "เก็บคะแนนท้ายชั่วโมง"))
+        if p.get("no"):   # ปุ่มส่งข้อความถึงอาจารย์ (ภาคผนวก E) ท้ายทุกบท
+            body += ask_block(p["no"])
         bodies[p["file"]], toc[p["file"]] = body, heads
 
     for i, p in enumerate(PAGES):

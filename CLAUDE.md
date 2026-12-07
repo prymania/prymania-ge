@@ -39,3 +39,9 @@ Assignment 50 (A1 Docs 5 · A2 Forms 5 (ทุก Assignment เป็นงา�
 - หน้า `src/appendix-d-stats.html` (ตารางรายบทใช้ `data-gc-path` ต้องตรงกับไฟล์ใน PAGES) · ตัวดึงสถิติ = ฟังก์ชัน `stats` ท้าย `dl.js` · CSS บล็อก "ภาคผนวก D: สถิติผู้เข้าชม" ท้าย style.css
 - ตั้งค่า site บน GoatCounter: ☑ Allow adding visitor counts on your website · Dashboard ดูได้ทุกคน · เปิดจาก localhost จะไม่ถูกนับ (เห็น 0 เป็นปกติ)
 - ภาคผนวก B มีหัวข้อแรก "คะแนนนิสิต" ลิงก์ไปตาราง Google Sheets ของอาจารย์
+
+## ส่งข้อความถึงอาจารย์ + FAQ (ภาคผนวก E)
+
+- Apps Script `build/feedback/feedback.gs` · วิธี deploy `build/feedback/README.md` (deploy จาก Gmail ส่วนตัว: Execute as Me + Anyone)
+- ใส่ Web App URL (/exec) ที่ `FEEDBACK_URL` ใน build.py ("" = ปิดระบบ หน้า E ขึ้นว่ายังไม่เปิด) · `ask_block()` ใส่ปุ่ม 💬 ท้ายทุกบท ลิงก์ `#ask-N`
+- หน้า `src/appendix-e-feedback.html` (รายชื่อบทใน `<select name="chapter">` ค่า "บทที่ N" ต้องตรงกับ PAGES) · โค้ด `feedback`/`faq` ท้าย `dl.js` · CSS บล็อก "ภาคผนวก E" ท้าย style.css
