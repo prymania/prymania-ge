@@ -164,12 +164,16 @@ def transform(src, chap):
         return m.group(1) + '<figcaption><b>ภาพที่ %s%d</b> ' % (prefix, fig_no[0])
     src = re.sub(r'(<figure class="fig[^"]*">(?:(?!</figure>).)*?)<figcaption>', fig_cap, src, flags=re.S)
 
+    assigns = []   # หลายการ์ดในบทเดียว: ใบแรก id="assign" (ลิงก์เดิมยังใช้ได้) ใบถัดไป id="assign-เลขงาน"
+
     def assign_block(m):
         a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
-        return ('<section class="assign" id="assign"><div class="assign-head"><span class="assign-no">📌 Assignment %s</span>'
+        aid = "assign" if not assigns else "assign-%s" % a.get("no", len(assigns) + 1)
+        assigns.append((aid, a.get("no", "")))
+        return ('<section class="assign" id="%s"><div class="assign-head"><span class="assign-no">📌 Assignment %s</span>'
                 '<span class="assign-pts">%s คะแนน</span><span class="assign-kind">%s</span></div>'
-                '<h3>%s</h3>%s</section>') % (a.get("no", ""), a.get("pts", ""), a.get("kind", "งานเดี่ยว"), a.get("t", ""), m.group(2))
-    src = re.sub(r"<assign((?:\s+\w+=\"[^\"]*\")*)>(.*?)</assign>", assign_block, src, flags=re.S)
+                '<h3>%s</h3>%s</section>') % (aid, a.get("no", ""), a.get("pts", ""), a.get("kind", "งานเดี่ยว"), a.get("t", ""), m.group(2))
+    src = re.sub(r"<assign((?:\s+\w+=\"[^\"]*\")*)\s*>(.*?)</assign>", assign_block, src, flags=re.S)
 
     def review_block(m):
         body = m.group(1)
@@ -200,8 +204,8 @@ def transform(src, chap):
         badge = '<span class="sec">%s</span> ' % sec if sec else ""
         return '<h2 id="%s">%s%s</h2>' % (hid, badge, text)
     src = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', h2, src)
-    if 'id="assign"' in src:
-        heads.append(("assign", "📌", "Assignment"))
+    for aid, ano in assigns:
+        heads.append((aid, "📌", "Assignment %s" % ano if len(assigns) > 1 else "Assignment"))
     return src, heads
 
 
