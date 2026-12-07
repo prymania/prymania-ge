@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bai+Jamjuree:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/dl.css">
+<link rel="stylesheet" href="assets/style.css?v=43f28736">
+<link rel="stylesheet" href="assets/dl.css?v=3a49d383">
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("side-collapsed")==="1")document.documentElement.classList.add("side-collapsed");if(localStorage.getItem("big-text")==="1")document.documentElement.classList.add("big-text");if(localStorage.getItem("dark")==="1")document.documentElement.classList.add("dark")}catch(e){}</script>
 </head>
 <body>
@@ -82,7 +82,6 @@
 </select></label>
 <label class="fb-field"><span>ข้อความ</span>
 <textarea name="msg" rows="6" maxlength="2000" placeholder="เช่น สูตร VLOOKUP ใช้ข้ามชีตยังไง · Assignment 5 ต้องยาวกี่นาที · ลิงก์ในบทที่ 8 เปิดไม่ได้ · อยากให้สอนตัดต่อเพิ่ม"></textarea></label>
-<div class="fb-hp" aria-hidden="true"><label>เว็บไซต์ <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="fb-foot"><span class="fb-count">0 / 2000</span><button type="submit">ส่งข้อความ</button></div>
 <p class="fb-status" role="status" aria-live="polite"></p>
 </form></div>
@@ -100,17 +99,17 @@
 <ul>
 <li>เบราว์เซอร์แพ็กข้อความเป็นคำขอแบบ <b>HTTP POST</b> ส่งไปที่ <b>Google Apps Script</b> ซึ่งทำหน้าที่เป็นเซิร์ฟเวอร์เล็ก ๆ แล้วเขียนลงแถวใหม่ใน Google Sheet</li>
 <li>คำถามที่พบบ่อยใช้ทางกลับกัน คือ <b>HTTP GET</b> ขอรายการมาเป็น <b>JSON</b> แล้ว JavaScript ในหน้าเว็บสร้างเป็นรายการให้อ่าน</li>
-<li>กันบอตสแปมด้วย<b>ช่องดัก (honeypot)</b> ที่คนมองไม่เห็นแต่บอตชอบกรอก และ<b>จำกัดอัตรา (rate limit)</b> ว่ารับได้กี่ข้อความต่อ 10 นาที</li>
-<li>เว็บใหญ่ ๆ ใช้หลักเดียวกัน แค่เปลี่ยน Google Sheet เป็นฐานข้อมูล และเปลี่ยนช่องดักเป็น CAPTCHA</li>
+<li>กันบอตสแปมด้วยการ<b>จำกัดอัตรา (rate limit)</b> ว่ารับได้กี่ข้อความต่อ 10 นาที</li>
+<li>เว็บใหญ่ ๆ ใช้หลักเดียวกัน แค่เปลี่ยน Google Sheet เป็นฐานข้อมูล และเพิ่ม CAPTCHA กันบอต</li>
 </ul></div>
 
 <nav class="lesson-pager" aria-label="บทก่อนหน้าและถัดไป"><a class="pager-link secondary" href="appendix-d-stats.html">← สถิติผู้เข้าชม</a></nav>
 <footer class="lesson-footer">ทักษะและชีวิตดิจิทัล (Digital Literacy) · Digital Literacy by Prymania · มหาวิทยาลัยมหาสารคาม</footer>
 </main>
 </div>
-<script defer src="assets/nav.js"></script>
-<script defer src="assets/dl.js"></script>
-<script defer src="assets/ink.js"></script>
+<script defer src="assets/nav.js?v=d3323711"></script>
+<script defer src="assets/dl.js?v=e5f99e45"></script>
+<script defer src="assets/ink.js?v=e8bb28f1"></script>
 <script>window.goatcounter={path:function(p){return p.replace(/\/index\.html$/,"/")}}</script>
 <script data-goatcounter="https://prymania-ge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

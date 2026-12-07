@@ -290,6 +290,18 @@ self.addEventListener("fetch", function (e) {{
 """
 
 
+ASSETS = ["style.css", "dl.css", "nav.js", "dl.js", "ink.js"]
+
+
+def bust(html_text):
+    """ใส่ ?v=<แฮชของไฟล์> ท้าย CSS/JS ทุกตัว — แก้ไฟล์เมื่อไร เบราว์เซอร์ต้องโหลดของใหม่ ไม่ใช้ตัวเก่าที่จำไว้"""
+    for a in ASSETS:
+        with open(os.path.join(OUT, "assets", a), "rb") as fh:
+            v = hashlib.sha1(fh.read()).hexdigest()[:8]
+        html_text = html_text.replace('assets/%s"' % a, 'assets/%s?v=%s"' % (a, v))
+    return html_text
+
+
 def write_service_worker():
     core = ["./"] + [p["file"] for p in PAGES] + [
         "assets/style.css", "assets/dl.css", "assets/nav.js", "assets/dl.js", "assets/ink.js"]
@@ -346,6 +358,7 @@ def build():
         title = ("บทที่ %d · %s" % (p["no"], p["title"])) if p.get("no") else p["title"]
         out = TEMPLATE.format(title=title, nav=sidebar(p, toc), utility=utility, head=head, body=body,
                               pager=pager, course=COURSE, analytics=ANALYTICS)
+        out = bust(out)
         with open(os.path.join(OUT, p["file"]), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(out)
         print("✓ %-28s  sections=%-2d activities=%d" % (p["file"], len(toc[p["file"]]), body.count('class="ex"')))

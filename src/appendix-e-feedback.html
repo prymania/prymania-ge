@@ -34,7 +34,6 @@
 </select></label>
 <label class="fb-field"><span>ข้อความ</span>
 <textarea name="msg" rows="6" maxlength="2000" placeholder="เช่น สูตร VLOOKUP ใช้ข้ามชีตยังไง · Assignment 5 ต้องยาวกี่นาที · ลิงก์ในบทที่ 8 เปิดไม่ได้ · อยากให้สอนตัดต่อเพิ่ม"></textarea></label>
-<div class="fb-hp" aria-hidden="true"><label>เว็บไซต์ <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="fb-foot"><span class="fb-count">0 / 2000</span><button type="submit">ส่งข้อความ</button></div>
 <p class="fb-status" role="status" aria-live="polite"></p>
 </form></div>
@@ -52,6 +51,6 @@
 <ul>
 <li>เบราว์เซอร์แพ็กข้อความเป็นคำขอแบบ <b>HTTP POST</b> ส่งไปที่ <b>Google Apps Script</b> ซึ่งทำหน้าที่เป็นเซิร์ฟเวอร์เล็ก ๆ แล้วเขียนลงแถวใหม่ใน Google Sheet</li>
 <li>คำถามที่พบบ่อยใช้ทางกลับกัน คือ <b>HTTP GET</b> ขอรายการมาเป็น <b>JSON</b> แล้ว JavaScript ในหน้าเว็บสร้างเป็นรายการให้อ่าน</li>
-<li>กันบอตสแปมด้วย<b>ช่องดัก (honeypot)</b> ที่คนมองไม่เห็นแต่บอตชอบกรอก และ<b>จำกัดอัตรา (rate limit)</b> ว่ารับได้กี่ข้อความต่อ 10 นาที</li>
-<li>เว็บใหญ่ ๆ ใช้หลักเดียวกัน แค่เปลี่ยน Google Sheet เป็นฐานข้อมูล และเปลี่ยนช่องดักเป็น CAPTCHA</li>
+<li>กันบอตสแปมด้วยการ<b>จำกัดอัตรา (rate limit)</b> ว่ารับได้กี่ข้อความต่อ 10 นาที</li>
+<li>เว็บใหญ่ ๆ ใช้หลักเดียวกัน แค่เปลี่ยน Google Sheet เป็นฐานข้อมูล และเพิ่ม CAPTCHA กันบอต</li>
 </ul></div>

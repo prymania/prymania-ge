@@ -45,3 +45,5 @@ Assignment 50 (A1 Docs 5 · A2 Forms 5 (ทุก Assignment เป็นงา�
 - Apps Script `build/feedback/feedback.gs` · วิธี deploy `build/feedback/README.md` (deploy จาก Gmail ส่วนตัว: Execute as Me + Anyone)
 - ใส่ Web App URL (/exec) ที่ `FEEDBACK_URL` ใน build.py ("" = ปิดระบบ หน้า E ขึ้นว่ายังไม่เปิด) · `ask_block()` ใส่ปุ่ม 💬 ท้ายทุกบท ลิงก์ `#ask-N`
 - หน้า `src/appendix-e-feedback.html` (รายชื่อบทใน `<select name="chapter">` ค่า "บทที่ N" ต้องตรงกับ PAGES) · โค้ด `feedback`/`faq` ท้าย `dl.js` · CSS บล็อก "ภาคผนวก E" ท้าย style.css
+- build ใส่ `?v=<แฮช>` ท้าย CSS/JS ทุกหน้า (`bust()` ใน build.py) กันเบราว์เซอร์ใช้ไฟล์เก่า · เพิ่มไฟล์ใน assets/ ต้องเพิ่มใน `ASSETS` ด้วย
+- หน้า E ไม่มีช่องดักบอต (ช่อง "เว็บไซต์") แล้ว ตามที่อาจารย์ขอ กันสแปมด้วย rate limit ใน feedback.gs อย่างเดียว
