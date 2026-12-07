@@ -4,7 +4,7 @@
 //   .w-pass     ทดสอบความแข็งแรงของรหัสผ่าน
 //   .w-search   ตัวช่วยสร้างคำค้น Google แบบขั้นสูง
 //   .w-crap     เช็กลิสต์ CRAP Test
-//   .w-ifs      ลองสูตร IFS ตัดเกรดแบบ Google Sheets
+//   .w-vlk      ลองสูตร VLOOKUP ตัดเกรดแบบ Google Sheets
 // ============================================================
 
 // ---------- คำถามกดตอบ (.mcq) ----------
@@ -128,17 +128,18 @@
   });
 })();
 
-// ---------- ลองสูตร IFS ตัดเกรด (.w-ifs) ----------
+// ---------- ลองสูตร VLOOKUP ตัดเกรด (.w-vlk) ----------
+// ตารางเกณฑ์เรียงน้อย→มาก เหมือน L28:M35 ในไฟล์ฝึก · TRUE = หาแถวสุดท้ายที่คะแนนขั้นต่ำ ≤ ค่าที่หา
 (function () {
-  var cuts = [["A", 80], ["B+", 75], ["B", 70], ["C+", 65], ["C", 60], ["D+", 55], ["D", 50], ["F", 0]];
-  document.querySelectorAll(".w-ifs").forEach(function (w) {
+  var tbl = [[0, "F"], [50, "D"], [55, "D+"], [60, "C"], [65, "C+"], [70, "B"], [75, "B+"], [80, "A"]];
+  document.querySelectorAll(".w-vlk").forEach(function (w) {
     var inp = w.querySelector("input"), out = w.querySelector(".wi-out"), rows = w.querySelectorAll(".wi-row");
     function draw() {
       var v = parseFloat(inp.value);
-      if (isNaN(v)) { out.textContent = "#VALUE!"; return; }
+      if (isNaN(v)) { out.textContent = "#VALUE!"; rows.forEach(function (r) { r.classList.remove("hit"); }); return; }
       var hit = -1;
-      for (var i = 0; i < cuts.length; i++) if (v >= cuts[i][1]) { hit = i; break; }
-      out.textContent = hit < 0 ? "#N/A" : cuts[hit][0];
+      for (var i = 0; i < tbl.length; i++) if (tbl[i][0] <= v) hit = i;
+      out.textContent = hit < 0 ? "#N/A" : tbl[hit][1];
       rows.forEach(function (r, i) { r.classList.toggle("hit", i === hit); });
     }
     inp.addEventListener("input", draw); draw();

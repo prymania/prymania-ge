@@ -88,14 +88,14 @@ FEEDBACK_PAGE = "appendix-e-feedback.html"
 
 # Assignment ที่ทำเป็น Google Form (เช่น A1 แบบทดสอบ Google Docs) — ใส่ลิงก์ /viewform · "" = ยังไม่เปิด
 # ตัวสร้างฟอร์มอยู่ใน private/assignment1-docs-quiz.gs (มีเฉลย ไม่ขึ้น GitHub)
-ASSIGN_FORMS = {1: ""}
+ASSIGN_FORMS = {}  # ว่างไว้ = แจกลิงก์ใน Google Classroom (ใส่ {เลขงาน: "ลิงก์ /viewform"} ถ้าอยากให้มีปุ่มบนเว็บ)
 
 
 def assign_form(no):
     url = ASSIGN_FORMS.get(no)
     if url:
         return ('<p><a class="quiz-btn" href="%s" target="_blank" rel="noopener">เปิดแบบทดสอบ Assignment %d ↗</a></p>' % (esc(url), no))
-    return '<p class="quiz-note">🔗 ลิงก์แบบทดสอบ: อาจารย์จะแจ้งใน Classroom / ในห้องเรียน</p>'
+    return ('<p class="quiz-note">📝 ทำแบบทดสอบผ่าน <b>Google Classroom</b> ของรายวิชา (ลิงก์อยู่ในโพสต์งาน Assignment %d)</p>' % no)
 
 
 def ask_block(no):

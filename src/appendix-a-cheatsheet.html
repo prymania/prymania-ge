@@ -32,11 +32,12 @@
 <tr><td>นับตามเงื่อนไข</td><td><code>=COUNTIF(B2:B31,"&gt;=80")</code> · <code>=COUNTIF(C2:C31,"บัญชี")</code></td></tr>
 <tr><td>รวม/เฉลี่ยตามเงื่อนไข</td><td><code>=SUMIF(ช่วงเงื่อนไข,"เงื่อนไข",ช่วงที่รวม)</code> · <code>=AVERAGEIF(…)</code></td></tr>
 <tr><td>สองทางเลือก</td><td><code>=IF(G2&gt;=50,"ผ่าน","ไม่ผ่าน")</code></td></tr>
-<tr><td>ตัดเกรด</td><td><code>=IFS(G2&gt;=80,"A",G2&gt;=75,"B+",G2&gt;=70,"B",G2&gt;=65,"C+",G2&gt;=60,"C",G2&gt;=55,"D+",G2&gt;=50,"D",TRUE,"F")</code></td></tr>
+<tr><td>ตัดเกรด</td><td><code>=VLOOKUP(H2,$L$28:$M$35,2,TRUE)</code> · ตารางเกณฑ์ L28:M35 เรียงคะแนนน้อย→มาก เริ่มที่ 0</td></tr>
 <tr><td>หาข้อมูลจากอีกตาราง</td><td><code>=VLOOKUP(A2,ตาราง!A:D,2,FALSE)</code> · <code>=XLOOKUP(A2,ตาราง!A:A,ตาราง!B:B)</code></td></tr>
 <tr><td>ปัดทศนิยม</td><td><code>=ROUND(G2,2)</code></td></tr>
 <tr><td>กรอง / เรียง / ตัดซ้ำ</td><td><code>=FILTER(A2:G31,G2:G31&gt;=80)</code> · <code>=SORT(A2:G31,7,FALSE)</code> · <code>=UNIQUE(C2:C31)</code></td></tr>
 <tr><td>ล็อกเซลล์ในสูตร</td><td><code>$H$1</code> (กด <kbd>F4</kbd>)</td></tr>
+<tr><td>ลงสีเซลล์ตามเงื่อนไข</td><td>เลือกช่วง → <b>รูปแบบ → การจัดรูปแบบตามเงื่อนไข</b> → จัดรูปแบบเซลล์หาก… “น้อยกว่า” 50 → เลือกสี → เสร็จสิ้น · ทั้งแถว: สูตรที่กำหนดเอง <code>=$H2&lt;50</code></td></tr>
 </table></div>
 
 <h2 id="s4">ค้นหาขั้นสูง</h2>

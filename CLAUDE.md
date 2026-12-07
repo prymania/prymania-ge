@@ -9,7 +9,7 @@ template มาจากเว็บ Calculus (`D:\_claudeCalculus`, ดู `POR
 - รายการบท ชื่อบท สัปดาห์ เมนู อยู่ใน `PAGES` ของ build.py
 - แท็กพิเศษ (`<ex>`, `<review>`, `<assign>`) อธิบายใน docstring ต้น build.py
 - `docs/assets/`: `style.css` + `ink.js` คัดลอกจากเว็บ Calculus (อย่าแก้พฤติกรรมปากกา) · `dl.css` `dl.js` `nav.js` เป็นของวิชานี้ แก้ด้วยมือ
-- ของเล่นโต้ตอบใน `dl.js`: `.mcq` (ควิซกดตอบ), `.w-pass` (ทดสอบรหัสผ่าน), `.w-search` (สร้างคำค้น), `.w-crap` (CRAP Test), `.w-ifs` (สูตร IFS)
+- ของเล่นโต้ตอบใน `dl.js`: `.mcq` (ควิซกดตอบ), `.w-pass` (ทดสอบรหัสผ่าน), `.w-search` (สร้างคำค้น), `.w-crap` (CRAP Test), `.w-vlk` (สูตร VLOOKUP ตัดเกรด)
 
 ## รูปแบบเนื้อหา
 
@@ -22,7 +22,7 @@ template มาจากเว็บ Calculus (`D:\_claudeCalculus`, ดู `POR
 ## คะแนน (มคอ.3)
 
 Assignment 50 (A1 Docs 5 · A2 Forms 5 (ทุก Assignment เป็นงานเดี่ยว · A5 = คลิปสั้นหัวข้ออิสระ เน้นตัดต่อ+ข้อความบนจอ) · A3 Sheets 15 · A4 Presentation 10 · A5 Media 15) · สอบย่อยในคลาส 10 · มีส่วนร่วม 10 · ปลายภาค 30
-เกรด: A 80 · B+ 75 · B 70 · C+ 65 · C 60 · D+ 55 · D 50 · F < 50 — ถ้าเปลี่ยน ต้องแก้ทั้ง `src/index.html`, `src/appendix-b-course.html` (ทั้งช่องเกรดและอาร์เรย์ `cuts`) และ `cuts` ใน `docs/assets/dl.js` (widget IFS)
+เกรด: A 80 · B+ 75 · B 70 · C+ 65 · C 60 · D+ 55 · D 50 · F < 50 — ถ้าเปลี่ยน ต้องแก้ทั้ง `src/index.html`, `src/appendix-b-course.html` (ทั้งช่องเกรดและอาร์เรย์ `cuts`) และตาราง `tbl` ใน `docs/assets/dl.js` (widget VLOOKUP) + ตารางเกณฑ์ L28:M35 ในไฟล์ฝึก Sheets
 
 ## ตรวจหลังแก้
 
@@ -51,5 +51,5 @@ Assignment 50 (A1 Docs 5 · A2 Forms 5 (ทุก Assignment เป็นงา�
 ## Assignment 1 = แบบทดสอบ Google Docs 6 ข้อ (Google Form)
 
 - นิสิตส่วนมากใช้มือถือ จึงเปลี่ยน A1 จากสร้างรายงานเป็นแบบทดสอบ · ตัวสร้างฟอร์ม `private/assignment1-docs-quiz.gs` (**มีเฉลย** · `private/` อยู่ใน .gitignore ห้ามย้ายไป docs/)
-- ลิงก์ /viewform ใส่ที่ `ASSIGN_FORMS` ใน build.py → แทน `<!--A1_FORM-->` ในการ์ด Assignment · "" = ขึ้นว่าอาจารย์จะแจ้งลิงก์
+- ลิงก์ /viewform ใส่ที่ `ASSIGN_FORMS` ใน build.py → แทน `<!--A1_FORM-->` ในการ์ด Assignment · ตอนนี้ว่างไว้ (`{}`) เพราะอาจารย์โพสต์ควิซ A1 ใน Google Classroom → การ์ดขึ้นข้อความให้ไปทำใน Classroom
 - บทที่ 2 มีวิธีทำทั้งคอมและมือถือ · เมนูสารบัญปัจจุบัน: แทรก → องค์ประกอบของหน้า → สารบัญ · แอป Android ยังแทรกสารบัญไม่ได้
