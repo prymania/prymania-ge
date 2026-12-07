@@ -86,6 +86,17 @@ ANALYTICS = (r'<script>window.goatcounter={path:function(p){return p.replace(/\/
 FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbzhzr1mqaOtDRrhjx4GgoHawA61WOSQTZffbiUGESoqJjxQisCc0lBDf02_58zMIQoc/exec"
 FEEDBACK_PAGE = "appendix-e-feedback.html"
 
+# Assignment ที่ทำเป็น Google Form (เช่น A1 แบบทดสอบ Google Docs) — ใส่ลิงก์ /viewform · "" = ยังไม่เปิด
+# ตัวสร้างฟอร์มอยู่ใน private/assignment1-docs-quiz.gs (มีเฉลย ไม่ขึ้น GitHub)
+ASSIGN_FORMS = {1: ""}
+
+
+def assign_form(no):
+    url = ASSIGN_FORMS.get(no)
+    if url:
+        return ('<p><a class="quiz-btn" href="%s" target="_blank" rel="noopener">เปิดแบบทดสอบ Assignment %d ↗</a></p>' % (esc(url), no))
+    return '<p class="quiz-note">🔗 ลิงก์แบบทดสอบ: อาจารย์จะแจ้งใน Classroom / ในห้องเรียน</p>'
+
 
 def ask_block(no):
     """ปุ่มท้ายทุกบท → หน้า E โดยเลือกบทนี้ไว้ให้ (#ask-N · ใช้ hash ไม่ใช้ ?query เพื่อไม่ให้สถิติ GoatCounter แตกเป็นหลายหน้า)"""
@@ -327,6 +338,7 @@ def build():
             raw = fh.read()
         raw = raw.replace("GOATCOUNTER_URL", GC_URL)   # ลิงก์/ตัวดึงสถิติในภาคผนวก D
         raw = raw.replace("FEEDBACK_URL", FEEDBACK_URL)   # ฟอร์มส่งข้อความ/FAQ ในภาคผนวก E
+        raw = re.sub(r"<!--A(\d+)_FORM-->", lambda m: assign_form(int(m.group(1))), raw)
         body, heads = transform(raw, p.get("no"))
         body = body.replace("<!--TOC-->", "")
         if 'id="review"' in body:
