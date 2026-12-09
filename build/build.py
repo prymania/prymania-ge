@@ -61,6 +61,8 @@ PAGES = [
          kicker="APPENDIX D · VISITORS", sub="จำนวนคนเปิดเว็บรายวันและแยกรายบท นับแบบไม่ใช้คุกกี้และไม่ระบุตัวตน (GoatCounter)"),
     dict(file="appendix-e-feedback.html", group=3, letter="E", sym="💬", title="ส่งข้อความถึงอาจารย์",
          kicker="APPENDIX E · ASK & FEEDBACK", sub="ถามเนื้อหา แจ้งจุดผิด หรือเสนอแนะได้แบบไม่ระบุชื่อ พร้อมคำถามที่พบบ่อยที่อาจารย์ตอบไว้ให้ทุกคน"),
+    dict(file="appendix-f-videos.html", group=3, letter="F", sym="▶️", title="วิดีโอสอนในคลาส",
+         kicker="APPENDIX F · CLASS VIDEOS", sub="วิดีโอบันทึกการสอนในคลาส ดูย้อนหลังได้ทุกคาบบน YouTube ใช้ทบทวนหรือตามงานที่พลาดไป"),
 ]
 GROUPS = {1: "ครึ่งแรก · เครื่องมือดิจิทัล", 2: "ครึ่งหลัง · ฉลาดรู้ดิจิทัล", 3: "ภาคผนวก"}
 

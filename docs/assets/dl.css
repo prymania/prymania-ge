@@ -464,3 +464,10 @@ kbd {
   html.dark .fig .acf { fill: var(--btn); }
   html.dark .box.hook .mascot { border-radius: 50%; background: #e9e4dc; }
 }
+
+/* ---------- หน้าแรก: ปุ่ม Webex + ภาคผนวก F: วิดีโอสอนในคลาส ---------- */
+.hero .social a:nth-child(3) { background: #07c160; background: linear-gradient(135deg,#00a0d1,#07c160); }
+.yt-wrap { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 860px; margin: 12px 0; border-radius: 12px; overflow: hidden; background: #000; }
+.yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.btn-yt { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: #ff0000; color: #fff !important; font-weight: 600; text-decoration: none; }
+.btn-yt:hover { filter: brightness(1.1); }

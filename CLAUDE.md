@@ -53,3 +53,8 @@ Assignment 50 (A1 Docs 5 · A2 Forms 5 (ทุก Assignment เป็นงา�
 - นิสิตส่วนมากใช้มือถือ จึงเปลี่ยน A1 จากสร้างรายงานเป็นแบบทดสอบ · ตัวสร้างฟอร์ม `private/assignment1-docs-quiz.gs` (**มีเฉลย** · `private/` อยู่ใน .gitignore ห้ามย้ายไป docs/)
 - ลิงก์ /viewform ใส่ที่ `ASSIGN_FORMS` ใน build.py → แทน `<!--A1_FORM-->` ในการ์ด Assignment · ตอนนี้ว่างไว้ (`{}`) เพราะอาจารย์โพสต์ควิซ A1 ใน Google Classroom → การ์ดขึ้นข้อความให้ไปทำใน Classroom
 - บทที่ 2 มีวิธีทำทั้งคอมและมือถือ · เมนูสารบัญปัจจุบัน: แทรก → องค์ประกอบของหน้า → สารบัญ · แอป Android ยังแทรกสารบัญไม่ได้
+
+## วิดีโอสอนในคลาส (ภาคผนวก F)
+
+- `src/appendix-f-videos.html` ฝังเพลย์ลิสต์ YouTube (youtube-nocookie `videoseries?list=`) + ปุ่มเปิดบน YouTube · CSS `.yt-wrap` `.btn-yt` ท้าย dl.css
+- หน้าแรก: hero มีการ์ด "คณะวิทยาการสารสนเทศ" ต่อจากชื่ออาจารย์ · ปุ่ม Webex meeting (https://msu-th.webex.com/meet/pornntiwa.p) ต่อจาก Discord (สีปุ่มที่ 3 อยู่ใน dl.css)
